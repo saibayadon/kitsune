@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+
+import { formatTitle } from '@/lib/title.ts';
 import logo from '@assets/react.svg';
 
 const App = function () {
@@ -7,7 +9,7 @@ const App = function () {
   // Simplification of https://overreacted.io/making-setinterval-declarative-with-react-hooks/
   useEffect(() => {
     const intervalID = setInterval(() => {
-      setTitle(`React ${Math.random().toFixed(2)}`);
+      setTitle(formatTitle(Math.random()));
     }, 1000);
     return () => clearInterval(intervalID);
   }, []);
@@ -16,10 +18,14 @@ const App = function () {
     document.title = `The title is ${title}`;
   }, [title]);
 
-  return (<main className="flex flex-col items-center justify-center h-screen">
-    <h1 className="text-8xl font-bold text-pink-300 uppercase font-mono text-center">{title}</h1>
-    <img src={logo} alt="React logo" className="w-24 h-24 m-5 rounded-full" />
-  </main>);
+  return (
+    <main className="flex h-screen flex-col items-center justify-center">
+      <h1 className="text-center font-mono text-8xl font-bold text-pink-300 uppercase">
+        {title}
+      </h1>
+      <img src={logo} alt="React logo" className="m-5 h-24 w-24 rounded-full" />
+    </main>
+  );
 };
 
 export default App;
